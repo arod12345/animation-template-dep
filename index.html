@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <title>XGENIA Viewer</title>
+    
+
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: white;
+      }
+
+      .body-scroll {
+        overflow: hidden auto;
+      }
+
+      img {
+        -webkit-user-drag: none;
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+      }
+
+      #root {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        position: fixed;
+      }
+
+      .body-scroll > #root {
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+        flex-direction: column;
+        overflow: initial;
+        position: initial;
+      }
+    </style>
+
+    <!-- Preload React -->
+    <script type="module">
+      import * as ReactDOMClient from 'https://esm.sh/react-dom@19.0.0/client';
+      import * as React from 'https://esm.sh/react@19.0.0';
+
+      window.React = React;
+      window.ReactDOM = {
+        ...ReactDOMClient,
+        render: (element, container) => {
+          const root = ReactDOMClient.createRoot(container);
+          root.render(element);
+          return null;
+        }
+      };
+      console.log('React preloaded:', React.version);
+    </script>
+  </head>
+  <body>
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+
+    <div id="root"></div>
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons" rel="stylesheet"> <script src="/index-aaaa5c6addce5fb3.js"></script>
+<script>
+(function () {
+  Xgenia.Env['BaseUrl'] = '/';
+})();
+</script> <script type="text/javascript" defer src="/xgenia_modules/material-icons/index.js"></script>
+
+
+    <script src="/xgenia.deploy.js" defer></script>
+    <script type="application/javascript">
+      document.addEventListener('DOMContentLoaded', () => {
+        const root = document.getElementById('root');
+        if (!root) {
+          console.error('Root element not found');
+          return;
+        }
+
+        if (!window.Xgenia) {
+          console.error('Xgenia not initialized');
+          return;
+        }
+
+        if (!window.Xgenia._viewerReact) {
+          console.error('Xgenia viewer not initialized');
+          return;
+        }
+
+        if (!window.projectData) {
+          console.error('Project data not loaded');
+          return;
+        }
+
+        console.log('Starting render with project data:', window.projectData);
+
+        try {
+          window.Xgenia._viewerReact.renderDeployed(root, window.__xgenia_modules, window.projectData);
+          console.log('Render completed');
+        } catch (error) {
+          console.error('Error during render:', error);
+        }
+      });
+    </script>
+  </body>
+</html>
